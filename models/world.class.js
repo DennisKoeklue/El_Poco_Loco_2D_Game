@@ -5,6 +5,20 @@ class World {
         new chicken(),
         new chicken(),
     ];
+    clouds = [
+        new Cloud()
+    ];
+    backgroundObject = [
+        //als erstes im bild
+        new BackgroundObject('./img/5_background/layers/air.png', 0),
+        //zweites im bild
+        new BackgroundObject('./img/5_background/layers/3_third_layer/1.png', 0),
+        //drittes im bild
+        new BackgroundObject('./img/5_background/layers/2_second_layer/1.png', 0),
+        //viertes im bild
+        new BackgroundObject('./img/5_background/layers/1_first_layer/1.png', 0)
+
+    ];
     canvas;
     ctx;
 
@@ -19,13 +33,20 @@ class World {
         //dies Clear es bei canvas alles
         //dadurch das Canvas nur in constructor als parameter ist kann es nicht von außen greifen des wegen in constructor this.canvas = canvas;
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        //für denn Background
+        this.addObjectToMap(this.backgroundObject);
+
+        //Das hier ist für die Wolken
+        this.addObjectToMap(this.clouds);
+
         // das zeichnet denn jeweiligen element. jetzt hier Character pepe
-        this.ctx.drawImage(this.character.img, this.character.x, this.character.y, this.character.width, this.character.height);
+        this.addToMap(this.character);
 
         //hier gehen wir in dem enemy array mit foreach durch und soll alle in dem array zeichnen.
-        this.enemies.forEach(enemy => {
-            this.ctx.drawImage(enemy.img, enemy.x, enemy.y, enemy.width, enemy.height);
-        });
+        this.addObjectToMap(this.enemies);
+
+
 
 
         //draw() wird immer wieder aufgerufen,
@@ -36,6 +57,17 @@ class World {
         requestAnimationFrame(function () {
             self.draw();
         });
+    }
+
+    addObjectToMap(objs) {
+        objs.forEach(o => {
+            this.addToMap(o);
+        });
+    }
+
+    //Das hier wird als allgeimne funktion das man nicht immer einzeln this.ctx.drawImage schreiben und das in einer drawImage() ist.
+    addToMap(mo) {
+        this.ctx.drawImage(mo.img, mo.x, mo.y, mo.width, mo.height);
     }
 
 
