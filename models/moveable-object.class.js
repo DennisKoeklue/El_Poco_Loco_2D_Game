@@ -4,12 +4,23 @@ class moveableObject {
     img;
     height = 150;
     width = 100;
+    imageChache = {};
+    currentImage = 0;
+    speed = 0.15;
 
     //loadImage(`./img/test.png`)
     //Wird zum laden von bilder verwendet
-    loadImage(path){
+    loadImage(path) {
         this.img = new Image(); // ist von Javascript schon ein <img> von HTML
         this.img.src = path;
+    }
+
+    loadImages(arr) {
+        arr.forEach(path => {
+            let img = new Image();
+            img.src = path;
+            this.imageChache[path] = img;
+        });
     }
 
     // wird später für Objecte z.b für pepe zum bewegen zu bringen und wird denn anderen classen vererbt.
@@ -20,6 +31,9 @@ class moveableObject {
 
     // wird später für Objecte z.b für Chicken zum bewegen zu bringen und wird denn anderen classen vererbt.
     moveLeft() {
-
+        // ist ein Intervall wo die wolken sich immer wieder weniger x wird als animation
+        setInterval(() => {
+            this.x -= this.speed;
+        }, 1000 / 60)
     }
 }

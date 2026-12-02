@@ -9,6 +9,11 @@ class Cloud extends moveableObject {
 
         // ist eine Zufällige zahl wo die chicken sich in der x achse sind
         this.x = Math.random() * 500;
+        this.animate();
 
+    }
+
+    animate() {
+        this.moveLeft();
     }
 }
