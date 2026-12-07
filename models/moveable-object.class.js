@@ -7,6 +7,7 @@ class moveableObject {
     imageChache = {};
     currentImage = 0;
     speed = 0.15;
+    otherDirection = false;
 
     //loadImage(`./img/test.png`)
     //Wird zum laden von bilder verwendet
