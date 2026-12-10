@@ -27,10 +27,7 @@ class chicken extends moveableObject {
         this.moveLeft();
 
         setInterval(() => {
-            let i = this.currentImage % this.IMGAES_WALKING.length; // modulu "%" ist rest, let i = 5 % 6 => 0, rest 5, 6 % 6 => 1, rest 0 
-            let path = this.IMGAES_WALKING[i]
-            this.img = this.imageChache[path];
-            this.currentImage++;
+            this.playAnimation(this.IMGAES_WALKING);
         }, 100)
 
     }

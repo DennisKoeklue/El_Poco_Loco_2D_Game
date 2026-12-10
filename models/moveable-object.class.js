@@ -37,4 +37,12 @@ class moveableObject {
             this.x -= this.speed;
         }, 1000 / 60)
     }
+
+
+    playAnimation(images) {
+        let i = this.currentImage % this.IMGAES_WALKING.length; // modulu "%" ist rest, let i = 5 % 6 => 0, rest 5, 6 % 6 => 1, rest 0 
+        let path = images[i]
+        this.img = this.imageChache[path];
+        this.currentImage++;
+    }
 }

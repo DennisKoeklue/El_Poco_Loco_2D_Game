@@ -1,34 +1,6 @@
 class World {
     character = new Character();
-    enemies = [
-        new chicken(),
-        new chicken(),
-        new chicken(),
-    ];
-    clouds = [
-        new Cloud()
-    ];
-    backgroundObject = [
-        //als erstes im bild
-        new BackgroundObject('./img/5_background/layers/air.png', 0),
-        //zweites im bild
-        new BackgroundObject('./img/5_background/layers/3_third_layer/1.png', 0),
-        //drittes im bild
-        new BackgroundObject('./img/5_background/layers/2_second_layer/1.png', 0),
-        //viertes im bild
-        new BackgroundObject('./img/5_background/layers/1_first_layer/1.png', 0),
-
-        //Fängt wieder alles von neu an
-        new BackgroundObject('./img/5_background/layers/air.png', 719),
-
-        new BackgroundObject('./img/5_background/layers/3_third_layer/2.png', 719),
-
-        new BackgroundObject('./img/5_background/layers/2_second_layer/2.png', 719),
-
-        new BackgroundObject('./img/5_background/layers/1_first_layer/2.png', 719),
-
-
-    ];
+    level = level1;
     canvas;
     ctx;
     keyboard;
@@ -38,10 +10,12 @@ class World {
         this.ctx = canvas.getContext('2d');
         this.canvas = canvas;
         this.keyboard = keyboard;
+
         this.draw();
         this.setWorld();
 
     }
+
 
     setWorld() {
         this.character.world = this;
@@ -55,16 +29,16 @@ class World {
         this.ctx.translate(this.camera_x, 0);
 
         //für denn Background
-        this.addObjectToMap(this.backgroundObject);
+        this.addObjectToMap(this.level.backgroundObject);
 
         //Das hier ist für die Wolken
-        this.addObjectToMap(this.clouds);
+        this.addObjectToMap(this.level.clouds);
 
         // das zeichnet denn jeweiligen element. jetzt hier Character pepe
         this.addToMap(this.character);
 
         //hier gehen wir in dem enemy array mit foreach durch und soll alle in dem array zeichnen.
-        this.addObjectToMap(this.enemies);
+        this.addObjectToMap(this.level.enemies);
 
         this.ctx.translate(-this.camera_x, 0);
 

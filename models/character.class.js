@@ -26,26 +26,22 @@ class Character extends moveableObject {
     animate() {
 
         setInterval(() => {
-            if (this.world.keyboard.RIGHT) {
+            if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.x += this.speed;
                 this.otherDirection = false;
             }
-
-            if (this.world.keyboard.LEFT) {
+            // hier wird beim (this.world.keyboard.LEFT && this.x > 0) das wenn this.x kleiner als 0 wird der chara nicht weiter links laufen kann
+            if (this.world.keyboard.LEFT && this.x > 0 ) {
                 this.x -= this.speed;
                 this.otherDirection = true;
             }
-            this.world.camera_x = -this.x;
+            this.world.camera_x = -this.x + 100;
             
         }, 1000 / 60)
 
         setInterval(() => {
             if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
-                
-                let i = this.currentImage % this.IMGAES_WALKING.length; // modulu "%" ist rest, let i = 5 % 6 => 0, rest 5, 6 % 6 => 1, rest 0 
-                let path = this.IMGAES_WALKING[i]
-                this.img = this.imageChache[path];
-                this.currentImage++;
+                this.playAnimation(this.IMGAES_WALKING);
             }
 
         }, 50)
