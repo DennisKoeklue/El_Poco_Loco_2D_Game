@@ -24,7 +24,11 @@ class chicken extends moveableObject {
 
     // damit werden die Bilder Ausgetauscht um so eine animation darzustellen
     animate() {
-        this.moveLeft();
+        // ist ein Intervall wo die wolken sich immer wieder weniger x wird als animation
+        setInterval(() => {
+            this.moveLeft();
+        }, 1000 / 60)
+
 
         setInterval(() => {
             this.playAnimation(this.IMGAES_WALKING);

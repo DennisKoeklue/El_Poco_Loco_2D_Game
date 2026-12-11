@@ -8,6 +8,25 @@ class moveableObject {
     currentImage = 0;
     speed = 0.15;
     otherDirection = false;
+    isAboveAir = false;
+    speedY = 0;
+    acceleration = 2.5;
+
+
+    // ist für Gravitation für Verschiedene sachen
+    applyGravity() {
+        setInterval(() => {
+            if (this.isAboveGround() || this.speedY > 0) {
+                this.y -= this.speedY;
+                this.speedY -= this.acceleration;
+            }
+        }, 1000 / 25);
+    }
+
+    // wird einfach gecheckt ob er am boden ist. kann verbessert werden mit neuen bildern zum austausch
+    isAboveGround() {
+        return this.y < 180
+    }
 
     //loadImage(`./img/test.png`)
     //Wird zum laden von bilder verwendet
@@ -26,16 +45,15 @@ class moveableObject {
 
     // wird später für Objecte z.b für pepe zum bewegen zu bringen und wird denn anderen classen vererbt.
     moveRight() {
-        console.log("Moving right");
-
+        this.x += this.speed;
+        
     }
 
     // wird später für Objecte z.b für Chicken zum bewegen zu bringen und wird denn anderen classen vererbt.
     moveLeft() {
-        // ist ein Intervall wo die wolken sich immer wieder weniger x wird als animation
-        setInterval(() => {
-            this.x -= this.speed;
-        }, 1000 / 60)
+        
+        this.x -= this.speed;
+        
     }
 
 
@@ -44,5 +62,9 @@ class moveableObject {
         let path = images[i]
         this.img = this.imageChache[path];
         this.currentImage++;
+    }
+
+    jump() {
+        return this.speedY = 30;
     }
 }

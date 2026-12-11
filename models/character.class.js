@@ -1,7 +1,8 @@
 class Character extends moveableObject {
 
     height = 250;
-    y = 180;
+    // y = 180;
+    y = 80;
 
     IMGAES_WALKING = [
         './img/2_character_pepe/2_walk/W-21.png',
@@ -12,13 +13,26 @@ class Character extends moveableObject {
         './img/2_character_pepe/2_walk/W-26.png'
     ];
 
+    IMGAES_JUMPING = [
+        `./img/2_character_pepe/3_jump/J-31.png`,
+        `./img/2_character_pepe/3_jump/J-32.png`,
+        `./img/2_character_pepe/3_jump/J-33.png`,
+        `./img/2_character_pepe/3_jump/J-34.png`,
+        `./img/2_character_pepe/3_jump/J-35.png`,
+        `./img/2_character_pepe/3_jump/J-36.png`,
+        `./img/2_character_pepe/3_jump/J-37.png`,
+        `./img/2_character_pepe/3_jump/J-38.png`,
+        `./img/2_character_pepe/3_jump/J-39.png`,
+    ];
+
     world;
     speed = 10;
 
     constructor() {
         super().loadImage('./img/2_character_pepe/1_idle/idle/I-1.png');
         this.loadImages(this.IMGAES_WALKING);
-
+        this.loadImages(this.IMGAES_JUMPING);
+        this.applyGravity();
         this.animate();
     }
 
@@ -27,29 +41,42 @@ class Character extends moveableObject {
 
         setInterval(() => {
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
-                this.x += this.speed;
                 this.otherDirection = false;
+                this.moveRight();
             }
             // hier wird beim (this.world.keyboard.LEFT && this.x > 0) das wenn this.x kleiner als 0 wird der chara nicht weiter links laufen kann
-            if (this.world.keyboard.LEFT && this.x > 0 ) {
-                this.x -= this.speed;
+            if (this.world.keyboard.LEFT && this.x > 0) {
                 this.otherDirection = true;
+                this.moveLeft();
             }
+        
+            if (this.world.keyboard.UP && !this.isAboveGround()) {
+                this.jump();
+
+            }
+
             this.world.camera_x = -this.x + 100;
-            
+
         }, 1000 / 60)
 
         setInterval(() => {
-            if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
-                this.playAnimation(this.IMGAES_WALKING);
-            }
 
+            if (this.isAboveGround()) {
+                // wird für wenn er in der luft ist die JUmping Imgaes animiert
+                this.playAnimation(this.IMGAES_JUMPING);
+            } else {
+                if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
+
+                    //Walk Animation
+                    this.playAnimation(this.IMGAES_WALKING);
+                }
+            }
         }, 50)
 
     }
 
     jump() {
-
+        this.speedY = 30;
 
     }
 }

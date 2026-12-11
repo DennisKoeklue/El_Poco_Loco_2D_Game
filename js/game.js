@@ -11,8 +11,6 @@ function init() {
 }
 
 document.addEventListener(`keydown`, (event) => {
-    console.log(event);
-    console.log(keyboard);
 
     if (event.keyCode == 39) {
         keyboard['RIGHT'] = true;
@@ -37,8 +35,6 @@ document.addEventListener(`keydown`, (event) => {
 
 
 document.addEventListener(`keyup`, (event) => {
-    console.log(event);
-    console.log(keyboard);
 
     if (event.keyCode == 39) {
         keyboard['RIGHT'] = false;
