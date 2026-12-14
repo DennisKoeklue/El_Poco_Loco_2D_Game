@@ -1,4 +1,4 @@
-class moveableObject {
+class moveableObject{
     x = 120;
     y = 280;
     img;
@@ -12,6 +12,8 @@ class moveableObject {
     speedY = 0;
     acceleration = 2.5;
     energy = 100;
+
+    lastHit = 0;
 
     /**
      * @type {Object} - Numerical offsets for this instaces coordinates and dimensions,
@@ -90,7 +92,7 @@ class moveableObject {
 
 
     playAnimation(images) {
-        let i = this.currentImage % this.IMGAES_WALKING.length; // modulu "%" ist rest, let i = 5 % 6 => 0, rest 5, 6 % 6 => 1, rest 0 
+        let i = this.currentImage % images.length; // modulu "%" ist rest, let i = 5 % 6 => 0, rest 5, 6 % 6 => 1, rest 0 
         let path = images[i]
         this.img = this.imageChache[path];
         this.currentImage++;
@@ -116,5 +118,26 @@ class moveableObject {
     //     this.x + this.offset.left < mo.x + mo.width - mo.offset.right &&
     //     this.y + this.offset.top < mo.y + mo.height - mo.offset.bottom;
     // }
+
+
+    hit(){
+        this.energy -= 5;
+        if (this.energy <= 0) {
+            this.energy = 0;
+        } else{
+            this.lastHit = new Date().getTime();
+        }
+    }
+
+    isHurt(){
+        let timePassed = new Date().getTime() - this.lastHit // Defferenz in ms
+        timePassed = timePassed / 1000; // Differenz in s
+        
+        return timePassed < 0.7;
+    }
+
+    isDead(){
+        return this.energy == 0;
+    }
 
 }

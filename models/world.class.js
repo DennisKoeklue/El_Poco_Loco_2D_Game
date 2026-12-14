@@ -23,14 +23,13 @@ class World {
     }
 
     //Checkt ob eine Collision mit dem Charackter gibt. 
-    checkCollisions(){
+    checkCollisions() {
         setInterval(() => {
             this.level.enemies.forEach((enemy) => {
-               if (this.character.isColliding(enemy)){
-                this.character.energy -= 5;
-                console.log('Is Atacking -5 HP', this.character.energy);
-                
-               }
+                if (this.character.isColliding(enemy)) {
+                    this.character.hit();
+
+                }
             })
         }, 200);
     }
