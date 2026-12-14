@@ -11,6 +11,18 @@ class moveableObject {
     isAboveAir = false;
     speedY = 0;
     acceleration = 2.5;
+    energy = 100;
+
+    /**
+     * @type {Object} - Numerical offsets for this instaces coordinates and dimensions,
+     * used for collision check.
+     */
+    offset = {
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0
+    };
 
 
     // ist für Gravitation für Verschiedene sachen
@@ -50,6 +62,10 @@ class moveableObject {
 
     // ist für die hitbox/frame für die Collision an denn Objecten.
     drawFrame(ctx) {
+        // instanceof prüft, ob `this` (das aktuelle Objekt) von einer der
+        // aufgezählten Klassen abgeleitet ist.
+        // Nur Character, chicken und Endboss bekommen den blauen Rahmen.
+        // Neue Klassen hier ergänzen, sonst werden sie nicht gezeichnet!
         if (this instanceof Character || this instanceof chicken || this instanceof Endboss) {
             ctx.beginPath();
             ctx.lineWidth = '5';
@@ -83,4 +99,22 @@ class moveableObject {
     jump() {
         return this.speedY = 30;
     }
+
+    //ist für Collesion
+    //character.isColliding(chicken)
+    isColliding(mo){
+        return this.x + this.width > mo.x &&
+        this.y + this.height > mo.y &&
+        this.x < mo.x + mo.width &&
+        this.y < mo.y + mo.height;
+    }
+
+    // zweiter variante, vllt später relevant
+    // isColliding(mo){
+    //     return this.x + this.width - this.offset.right > mo.x + mo.offset.left &&
+    //     this.y + this.height - this.offset.bottom > mo.y + mo.offset.top &&
+    //     this.x + this.offset.left < mo.x + mo.width - mo.offset.right &&
+    //     this.y + this.offset.top < mo.y + mo.height - mo.offset.bottom;
+    // }
+
 }
