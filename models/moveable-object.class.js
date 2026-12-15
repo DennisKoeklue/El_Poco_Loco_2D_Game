@@ -1,18 +1,11 @@
-class moveableObject{
-    x = 120;
-    y = 280;
-    img;
-    height = 150;
-    width = 100;
-    imageChache = {};
-    currentImage = 0;
+class moveableObject extends DrawableObjects{
+
     speed = 0.15;
     otherDirection = false;
     isAboveAir = false;
     speedY = 0;
     acceleration = 2.5;
     energy = 100;
-
     lastHit = 0;
 
     /**
@@ -40,41 +33,6 @@ class moveableObject{
     // wird einfach gecheckt ob er am boden ist. kann verbessert werden mit neuen bildern zum austausch
     isAboveGround() {
         return this.y < 180
-    }
-
-    //loadImage(`./img/test.png`)
-    //Wird zum laden von bilder verwendet
-    loadImage(path) {
-        this.img = new Image(); // ist von Javascript schon ein <img> von HTML
-        this.img.src = path;
-    }
-
-    loadImages(arr) {
-        arr.forEach(path => {
-            let img = new Image();
-            img.src = path;
-            this.imageChache[path] = img;
-        });
-    }
-
-    // ist für das Kleiner machen der function von addToMap in world.class
-    draw(ctx) {
-        ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
-    }
-
-    // ist für die hitbox/frame für die Collision an denn Objecten.
-    drawFrame(ctx) {
-        // instanceof prüft, ob `this` (das aktuelle Objekt) von einer der
-        // aufgezählten Klassen abgeleitet ist.
-        // Nur Character, chicken und Endboss bekommen den blauen Rahmen.
-        // Neue Klassen hier ergänzen, sonst werden sie nicht gezeichnet!
-        if (this instanceof Character || this instanceof chicken || this instanceof Endboss) {
-            ctx.beginPath();
-            ctx.lineWidth = '5';
-            ctx.strokeStyle = 'blue';
-            ctx.rect(this.x, this.y, this.width, this.height);
-            ctx.stroke();
-        }
     }
 
     // wird später für Objecte z.b für pepe zum bewegen zu bringen und wird denn anderen classen vererbt.

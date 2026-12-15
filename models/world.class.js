@@ -5,6 +5,7 @@ class World {
     ctx;
     keyboard;
     camera_x = 0;
+    statusBar = new StatusBar();
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -46,6 +47,13 @@ class World {
 
         //Das hier ist für die Wolken
         this.addObjectToMap(this.level.clouds);
+
+        this.ctx.translate(-this.camera_x, 0);
+        // ---------- space for fixed Objects-------
+
+        // das zeichnet ein StatusBar
+        this.addToMap(this.statusBar);
+        this.ctx.translate(this.camera_x, 0);
 
         // das zeichnet denn jeweiligen element. jetzt hier Character pepe
         this.addToMap(this.character);
