@@ -1,4 +1,4 @@
-class moveableObject extends DrawableObjects{
+class moveableObject extends DrawableObjects {
 
     speed = 0.15;
     otherDirection = false;
@@ -32,7 +32,12 @@ class moveableObject extends DrawableObjects{
 
     // wird einfach gecheckt ob er am boden ist. kann verbessert werden mit neuen bildern zum austausch
     isAboveGround() {
-        return this.y < 180
+        if (this instanceof ThrowableObject) { // Throwable object should always fall
+            return true;
+        } else {
+            return this.y < 180
+        }
+
     }
 
     // wird später für Objecte z.b für pepe zum bewegen zu bringen und wird denn anderen classen vererbt.
@@ -62,11 +67,11 @@ class moveableObject extends DrawableObjects{
 
     //ist für Collesion
     //character.isColliding(chicken)
-    isColliding(mo){
+    isColliding(mo) {
         return this.x + this.width > mo.x &&
-        this.y + this.height > mo.y &&
-        this.x < mo.x + mo.width &&
-        this.y < mo.y + mo.height;
+            this.y + this.height > mo.y &&
+            this.x < mo.x + mo.width &&
+            this.y < mo.y + mo.height;
     }
 
     // zweiter variante, vllt später relevant
@@ -78,23 +83,23 @@ class moveableObject extends DrawableObjects{
     // }
 
 
-    hit(){
+    hit() {
         this.energy -= 5;
         if (this.energy <= 0) {
             this.energy = 0;
-        } else{
+        } else {
             this.lastHit = new Date().getTime();
         }
     }
 
-    isHurt(){
+    isHurt() {
         let timePassed = new Date().getTime() - this.lastHit // Defferenz in ms
         timePassed = timePassed / 1000; // Differenz in s
-        
+
         return timePassed < 0.7;
     }
 
-    isDead(){
+    isDead() {
         return this.energy == 0;
     }
 
