@@ -5,7 +5,12 @@ class World {
     ctx;
     keyboard;
     camera_x = 0;
-    statusBar = new StatusBar();
+    statusBar = [
+        new StatusBar('health',20,20),
+        new StatusBar('coins', 20, 60),
+        new StatusBar('bottles',20, 105)
+    ];
+
     throwableObjects = [
     
     ];
@@ -47,7 +52,7 @@ class World {
         this.level.enemies.forEach((enemy) => {
             if (this.character.isColliding(enemy)) {
                 this.character.hit();
-                this.statusBar.setPersectage(this.character.energy);
+                this.statusBar[0].setPersectage(this.character.energy);
 
             }
         })
@@ -70,7 +75,7 @@ class World {
         // ---------- space for fixed Objects-------
 
         // das zeichnet ein StatusBar
-        this.addToMap(this.statusBar);
+        this.addObjectToMap(this.statusBar);
         this.ctx.translate(this.camera_x, 0);
 
         // das zeichnet denn jeweiligen element. jetzt hier Character pepe
@@ -79,6 +84,7 @@ class World {
 
         //hier gehen wir in dem enemy array mit foreach durch und soll alle in dem array zeichnen.
         this.addObjectToMap(this.level.enemies);
+        this.addObjectToMap(this.level.coins);
 
         this.ctx.translate(-this.camera_x, 0);
 

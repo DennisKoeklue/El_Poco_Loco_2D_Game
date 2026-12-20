@@ -21,6 +21,19 @@ function createBackground() {
     return backgroundObjects;
 }
 
+function createCoins(amount) {
+    let coins = [];
+
+    for (let i = 0; i < amount; i++) {
+        let x = 200 + Math.random() * 2000;
+        let y = 200 + Math.random() * 100;
+
+        coins.push(new Coins(x, y));
+    }
+
+    return coins;
+}
+
 const level1 = new Level(
     [
         new chicken(),
@@ -29,7 +42,10 @@ const level1 = new Level(
         new Endboss()
     ],
     [
+        new Cloud(),
+        new Cloud(),
         new Cloud()
     ],
-    createBackground()
+    createBackground(),
+    createCoins(20)
 );
