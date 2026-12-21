@@ -3,14 +3,15 @@ class Level {
     clouds;
     backgroundObject;
     coins;
-    
-    // das wird für die grenze das der Character nicht raus läuft
+    bottles;
+
     level_end_x = 2250;
 
-    constructor(enemies, clouds, backgroundObject, coins){
+    constructor(enemies, clouds, backgroundObject, coins, bottles) {
         this.enemies = enemies;
         this.clouds = clouds;
-        this.backgroundObject = backgroundObject
-        this.coins = coins
+        this.backgroundObject = backgroundObject;
+        this.coins = coins;
+        this.bottles = bottles;
     }
 }

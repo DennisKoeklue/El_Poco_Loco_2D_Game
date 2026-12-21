@@ -6,14 +6,12 @@ class World {
     keyboard;
     camera_x = 0;
     statusBar = [
-        new StatusBar('health',20,20),
+        new StatusBar('health', 20, 20),
         new StatusBar('coins', 20, 60),
-        new StatusBar('bottles',20, 105)
+        new StatusBar('bottles', 20, 105)
     ];
-
-    throwableObjects = [
-    
-    ];
+    throwableObjects = [];
+    collectedCoins = 0;
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext('2d');
@@ -40,9 +38,9 @@ class World {
         }, 200);
     }
 
-    checkthrowObjects(){
+    checkthrowObjects() {
         if (this.keyboard.D) {
-            let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100 );
+            let bottle = new ThrowableObject(this.character.x + 100, this.character.y + 100);
             this.throwableObjects.push(bottle);
         }
     }
@@ -56,6 +54,18 @@ class World {
 
             }
         })
+
+        // Collision mit Coins
+        this.level.coins.forEach((coin, index) => {
+            if (this.character.isColliding(coin)) {
+
+                this.level.coins.splice(index, 1);
+
+                this.collectedCoins = Math.min(this.collectedCoins + 20, 100);
+
+                this.statusBar[1].setPersectage(this.collectedCoins);
+            }
+        });
     }
 
     draw() {
@@ -85,6 +95,7 @@ class World {
         //hier gehen wir in dem enemy array mit foreach durch und soll alle in dem array zeichnen.
         this.addObjectToMap(this.level.enemies);
         this.addObjectToMap(this.level.coins);
+        this.addObjectToMap(this.level.bottles);
 
         this.ctx.translate(-this.camera_x, 0);
 

@@ -40,7 +40,7 @@ class StatusBar extends DrawableObjects {
         this.y = y;
         this.width = 200;
         this.height = 50
-        this.setPersectage(100);
+        this.setPersectage(type === 'health' ? 100 : 0);
     }
 
     // setPersectage(50);
@@ -51,21 +51,21 @@ class StatusBar extends DrawableObjects {
 
     }
 
-    resolveImageIndex() {
-        if (this.percentage == 100) {
-            return 5;
-        } else if (this.percentage > 80) {
-            return 4;
-        } else if (this.percentage > 60) {
-            return 3;
-        } else if (this.percentage > 40) {
-            return 2;
-        } else if (this.percentage > 20) {
-            return 1;
-        } else {
-            return 0;
-        }
+resolveImageIndex() {
+    if (this.percentage == 100) {
+        return 5;
+    } else if (this.percentage > 80) {
+        return 4;
+    } else if (this.percentage > 60) {
+        return 3;
+    } else if (this.percentage > 40) {
+        return 2;
+    } else if (this.percentage > 20) {
+        return 1;
+    } else {
+        return 0;
     }
+}
 
     statusBarCheck(type) {
         if (type == 'health') {

@@ -1,8 +1,10 @@
 class Character extends moveableObject {
 
     height = 250;
-    // y = 180;
-    y = 80;
+    y = 180;
+    
+    //for test Jump
+    // y = 80;
 
     IMGAES_WALKING = [
         './img/2_character_pepe/2_walk/W-21.png',
@@ -95,7 +97,7 @@ class Character extends moveableObject {
                     this.playAnimation(this.IMGAES_WALKING);
                 }
             }
-        }, 50)
+        }, 100)
 
     }
 

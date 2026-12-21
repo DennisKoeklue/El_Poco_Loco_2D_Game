@@ -23,15 +23,35 @@ function createBackground() {
 
 function createCoins(amount) {
     let coins = [];
+    let x = 200;
 
     for (let i = 0; i < amount; i++) {
-        let x = 200 + Math.random() * 2000;
+
+        x += 180 + Math.random() * 100;
+
         let y = 200 + Math.random() * 100;
 
         coins.push(new Coins(x, y));
     }
 
     return coins;
+}
+
+function createBottels(amount) {
+    let bottels = [];
+    let x = 200;
+    let y;
+
+    for (let i = 0; i < amount; i++) {
+
+        x += 180 + Math.random() * 100;
+
+        y = 350;
+
+        bottels.push(new Bottles(x, y));
+    }
+
+    return bottels;
 }
 
 const level1 = new Level(
@@ -47,5 +67,6 @@ const level1 = new Level(
         new Cloud()
     ],
     createBackground(),
-    createCoins(20)
+    createCoins(10),
+    createBottels(10)
 );

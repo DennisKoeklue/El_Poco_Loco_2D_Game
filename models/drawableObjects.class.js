@@ -37,7 +37,7 @@ class DrawableObjects {
         // aufgezählten Klassen abgeleitet ist.
         // Nur Character, chicken und Endboss bekommen den blauen Rahmen.
         // Neue Klassen hier ergänzen, sonst werden sie nicht gezeichnet!
-        if (this instanceof Character || this instanceof chicken || this instanceof Endboss) {
+        if (this instanceof Character || this instanceof chicken || this instanceof Endboss || this instanceof Coins || this instanceof Bottles || this instanceof ThrowableObject) {
             ctx.beginPath();
             ctx.lineWidth = '5';
             ctx.strokeStyle = 'blue';
